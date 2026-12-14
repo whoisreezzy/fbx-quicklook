@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleIdentifier</key><string>local.fbxquicklook</string>
+	<key>CFBundleName</key><string>FBX Quick Look</string>
+	<key>CFBundleExecutable</key><string>FBXQuickLook</string>
+	<key>CFBundlePackageType</key><string>APPL</string>
+	<key>CFBundleShortVersionString</key><string>1.0</string>
+	<key>CFBundleVersion</key><string>1</string>
+	<key>LSMinimumSystemVersion</key><string>13.0</string>
+	<key>UTImportedTypeDeclarations</key>
+	<array>
+		<dict>
+			<key>UTTypeIdentifier</key><string>com.autodesk.mac.fbx</string>
+			<key>UTTypeDescription</key><string>Autodesk FBX</string>
+			<key>UTTypeConformsTo</key>
+			<array><string>public.data</string><string>public.3d-content</string></array>
+			<key>UTTypeTagSpecification</key>
+			<dict><key>public.filename-extension</key><array><string>fbx</string></array></dict>
+		</dict>
+	</array>
+</dict>
+</plist>
