@@ -1,10 +1,11 @@
 #!/bin/zsh
 # ./build.sh           build and install into ~/Applications
+# ./build.sh dmg       build the installer disk image, without installing
 # ./build.sh test F... render the given .fbx files to build/*.png
 set -euo pipefail
 cd "${0:A:h}"
 mkdir -p build
-cc=(xcrun clang -O2 -mmacosx-version-min=13.0)
+cc=(xcrun clang -O2 -mmacosx-version-min=13.0 -arch arm64 -arch x86_64)
 [[ build/ufbx.o -nt vendor/ufbx/ufbx.c ]] || $cc -c vendor/ufbx/ufbx.c -o build/ufbx.o
 cc+=(-fobjc-arc -Wall -framework Cocoa -framework SceneKit)
 
@@ -30,6 +31,17 @@ extension() { # name, class, framework
 extension Preview PreviewViewController Quartz
 extension Thumbnail ThumbnailProvider QuickLookThumbnailing
 codesign -f -s - "$app"
+
+if [[ ${1:-} == dmg ]]; then
+    rm -rf build/dmg
+    mkdir build/dmg
+    mv "$app" build/dmg/
+    ln -s /Applications build/dmg/Applications
+    hdiutil create -quiet -ov -volname "FBX Quick Look" -srcfolder build/dmg -format UDZO build/FBX-Quick-Look.dmg
+    rm -rf build/dmg # a second copy of the app would register its own extensions
+    echo "Built: build/FBX-Quick-Look.dmg"
+    exit
+fi
 
 dest="$HOME/Applications/FBX Quick Look.app"
 mkdir -p "$HOME/Applications"

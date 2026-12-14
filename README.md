@@ -2,6 +2,10 @@
 
 Preview `.fbx` files in macOS Finder: select a file and press Space.
 
+![A rocket model in the Quick Look preview](docs/preview.jpg)
+
+![FBX files with model thumbnails in Finder](docs/thumbnails.jpg)
+
 - Interactive 3D preview: drag to rotate, scroll to move, pinch to zoom
 - Plays animation in a loop: skeletal, object and blend shape
 - Files with only a skeleton (Mixamo "without skin") are drawn as bones
@@ -10,7 +14,21 @@ Preview `.fbx` files in macOS Finder: select a file and press Space.
 
 ## Install
 
-You need Xcode. Built for macOS 13 and later, tested on macOS 15 (Apple silicon).
+For macOS 13 and later, Apple silicon and Intel. Tested on macOS 15 (Apple silicon).
+
+1. Download [FBX-Quick-Look.dmg](https://github.com/whoisreezzy/fbx-quicklook/releases/latest/download/FBX-Quick-Look.dmg) and open it.
+2. Drag **FBX Quick Look** to **Applications**.
+3. Open the app once from Applications. macOS blocks it, because it is not notarized by Apple.
+4. Go to System Settings → Privacy & Security, scroll down and click **Open Anyway**.
+5. The app says it is installed. Select an `.fbx` file in Finder and press Space.
+
+Keep the app in Applications: macOS loads the previews from inside it. To uninstall, delete the app.
+
+If previews do not appear, check that both FBX extensions are enabled in System Settings → General → Login Items & Extensions → Quick Look.
+
+## Build from source
+
+You need Xcode. An app you build yourself is not blocked by macOS.
 
 ```bash
 git clone https://github.com/whoisreezzy/fbx-quicklook.git
@@ -20,9 +38,7 @@ git clone https://github.com/whoisreezzy/fbx-quicklook.git
 cd fbx-quicklook && ./build.sh
 ```
 
-This builds `FBX Quick Look.app` and puts it in `~/Applications`. Keep the app there: macOS loads the extensions from inside it. To uninstall, delete the app.
-
-The app is signed ad hoc, so build it on the Mac where you use it. If previews do not appear, check that both FBX extensions are enabled in System Settings → General → Login Items & Extensions → Quick Look.
+This installs the app in `~/Applications`. `./build.sh dmg` makes the installer disk image instead.
 
 ## Limitations
 
