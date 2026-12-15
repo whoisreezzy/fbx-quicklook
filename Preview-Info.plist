@@ -7,8 +7,8 @@
 	<key>CFBundleDisplayName</key><string>FBX Preview</string>
 	<key>CFBundleExecutable</key><string>FBXPreview</string>
 	<key>CFBundlePackageType</key><string>XPC!</string>
-	<key>CFBundleShortVersionString</key><string>1.1</string>
-	<key>CFBundleVersion</key><string>2</string>
+	<key>CFBundleShortVersionString</key><string>1.2</string>
+	<key>CFBundleVersion</key><string>3</string>
 	<key>LSMinimumSystemVersion</key><string>13.0</string>
 	<key>NSExtension</key>
 	<dict>
