@@ -18,11 +18,11 @@ For macOS 13 and later, Apple silicon and Intel. Tested on macOS 15 (Apple silic
 
 1. Download [FBX-Quick-Look.dmg](https://github.com/whoisreezzy/fbx-quicklook/releases/latest/download/FBX-Quick-Look.dmg) and open it.
 2. Drag **FBX Quick Look** to **Applications**.
-3. Open the app once from Applications. macOS blocks it, because it is not notarized by Apple.
+3. Open the app once from Applications: macOS only turns the previews on after the first launch. It blocks that launch, because the app is not notarized by Apple.
 4. Go to System Settings → Privacy & Security, scroll down and click **Open Anyway**.
 5. The app says it is installed. Select an `.fbx` file in Finder and press Space.
 
-Keep the app in Applications: macOS loads the previews from inside it. To uninstall, delete the app.
+The app has no window or Dock icon of its own; keep it in Applications, macOS loads the previews from inside it. To uninstall, delete the app.
 
 If previews do not appear, check that both FBX extensions are enabled in System Settings → General → Login Items & Extensions → Quick Look.
 

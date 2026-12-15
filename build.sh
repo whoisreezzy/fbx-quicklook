@@ -32,6 +32,8 @@ app="build/FBX Quick Look.app"
 rm -rf "$app"
 mkdir -p "$app/Contents/MacOS"
 cp App-Info.plist "$app/Contents/Info.plist"
+mkdir -p "$app/Contents/Resources"
+cp AppIcon.icns "$app/Contents/Resources/"
 swift "$app/Contents/MacOS/FBXQuickLook" Sources/App/main.swift
 
 extension() { # name, source
@@ -51,7 +53,15 @@ if [[ ${1:-} == dmg ]]; then
     mkdir build/dmg
     mv "$app" build/dmg/
     ln -s /Applications build/dmg/Applications
-    hdiutil create -quiet -ov -volname "FBX Quick Look" -srcfolder build/dmg -format UDZO build/FBX-Quick-Look.dmg
+    cp AppIcon.icns build/dmg/.VolumeIcon.icns
+    # The disk's own icon needs a flag on the volume root, which only a mounted read-write image can take.
+    hdiutil create -quiet -ov -volname "FBX Quick Look" -srcfolder build/dmg -format UDRW build/rw.dmg
+    mnt=build/mnt
+    hdiutil attach -quiet -nobrowse -mountpoint $mnt build/rw.dmg
+    SetFile -a C $mnt
+    hdiutil detach -quiet $mnt
+    hdiutil convert -quiet -ov build/rw.dmg -format UDZO -o build/FBX-Quick-Look.dmg
+    rm build/rw.dmg
     rm -rf build/dmg # a second copy of the app would register its own extensions
     echo "Built: build/FBX-Quick-Look.dmg"
     exit

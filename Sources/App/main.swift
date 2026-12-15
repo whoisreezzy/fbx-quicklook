@@ -10,4 +10,5 @@ if Bundle.main.bundlePath.contains("/Applications/") {
     alert.messageText = "Move FBX Quick Look to Applications"
     alert.informativeText = "Drag the app to the Applications folder, then open it from there."
 }
+alert.window.level = .floating // without a Dock icon the app may not come to the front, so keep the alert above other windows
 alert.runModal()
