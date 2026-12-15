@@ -5,12 +5,26 @@
 set -euo pipefail
 cd "${0:A:h}"
 mkdir -p build
-cc=(xcrun clang -O2 -mmacosx-version-min=13.0 -arch arm64 -arch x86_64)
-[[ build/ufbx.o -nt vendor/ufbx/ufbx.c ]] || $cc -c vendor/ufbx/ufbx.c -o build/ufbx.o
-cc+=(-fobjc-arc -Wall -framework Cocoa -framework SceneKit)
+archs=(arm64 x86_64)
+for arch in $archs; do
+    [[ build/ufbx-$arch.o -nt vendor/ufbx/ufbx.c ]] ||
+        xcrun clang -O2 -arch $arch -mmacosx-version-min=13.0 -c vendor/ufbx/ufbx.c -o build/ufbx-$arch.o
+done
+
+swift() { # output, swiftc arguments...: one binary for Apple silicon and Intel
+    local out=$1 arch
+    shift
+    for arch in $archs; do
+        xcrun swiftc -O -swift-version 5 -target $arch-apple-macos13.0 -import-objc-header vendor/ufbx/ufbx.h \
+            -Xlinker -dead_strip "$@" build/ufbx-$arch.o -o build/$arch.bin
+    done
+    lipo -create build/${^archs}.bin -output "$out"
+    rm build/${^archs}.bin
+}
 
 if [[ ${1:-} == test ]]; then
-    $cc test.m build/ufbx.o -o build/test
+    archs=($(uname -m)) # one architecture is enough to test
+    swift build/test Sources/Test/main.swift Sources/FBXScene.swift
     exec build/test build "${@:2}"
 fi
 
@@ -18,18 +32,18 @@ app="build/FBX Quick Look.app"
 rm -rf "$app"
 mkdir -p "$app/Contents/MacOS"
 cp App-Info.plist "$app/Contents/Info.plist"
-$cc main.m -o "$app/Contents/MacOS/FBXQuickLook"
+swift "$app/Contents/MacOS/FBXQuickLook" Sources/App/main.swift
 
-extension() { # name, class, framework
+extension() { # name, source
     local ext="$app/Contents/PlugIns/FBX$1.appex"
     mkdir -p "$ext/Contents/MacOS"
     cp "$1-Info.plist" "$ext/Contents/Info.plist"
-    $cc -fapplication-extension -framework "$3" -e _NSExtensionMain \
-        "$2.m" FBXScene.m build/ufbx.o -o "$ext/Contents/MacOS/FBX$1"
+    swift "$ext/Contents/MacOS/FBX$1" -parse-as-library -application-extension -Xlinker -e -Xlinker _NSExtensionMain \
+        "$2" Sources/FBXScene.swift
     codesign -f -s - --entitlements Extension.entitlements "$ext"
 }
-extension Preview PreviewViewController Quartz
-extension Thumbnail ThumbnailProvider QuickLookThumbnailing
+extension Preview Sources/Preview/PreviewViewController.swift
+extension Thumbnail Sources/Thumbnail/ThumbnailProvider.swift
 codesign -f -s - "$app"
 
 if [[ ${1:-} == dmg ]]; then

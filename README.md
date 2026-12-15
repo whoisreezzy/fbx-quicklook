@@ -28,7 +28,7 @@ If previews do not appear, check that both FBX extensions are enabled in System 
 
 ## Build from source
 
-You need Xcode. An app you build yourself is not blocked by macOS.
+You need Xcode. An app you build yourself is not blocked by macOS. The app is written in Swift; FBX parsing is done by [ufbx](https://github.com/ufbx/ufbx), a C library compiled in.
 
 ```bash
 git clone https://github.com/whoisreezzy/fbx-quicklook.git
